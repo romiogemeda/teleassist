@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  telegram-agent:
+    build: .
+    container_name: telegram-ai-agent
+    restart: unless-stopped
+
+    # Load environment variables from .env file
+    env_file:
+      - .env
+
+    # Mount volumes for persistent session files
+    volumes:
+      - ./sessions:/app/sessions
+      - ./bot_session.session:/app/bot_session.session
+      - ./userbot_session.session:/app/userbot_session.session
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Health check (optional)
+    # Uncomment if you add a health endpoint
+    # healthcheck:
+    #   test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+    #   interval: 30s
+    #   timeout: 10s
+    #   retries: 3
